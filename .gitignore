@@ -1,0 +1,6 @@
+# built
+.build/
+build/
+# taken from the web page by build.sh; not ours to publish
+Resources/page/
+.DS_Store
