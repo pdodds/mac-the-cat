@@ -31,6 +31,13 @@ The first build needs the internet, to fetch the page. Later builds reuse what w
 - **If the page is gone**, build from a copy you saved: `./build.sh page.html`.
 
 To keep the app, move `build/Mac the Cat.app` to Applications, open it there, and turn on Open at Login in its menu.
+From a terminal, this does the same:
+
+```sh
+mv "build/Mac the Cat.app" /Applications/
+"/Applications/Mac the Cat.app/Contents/MacOS/MacTheCat" --open-at-login
+open "/Applications/Mac the Cat.app"
+```
 
 It has been built and run on macOS 27.3 on Apple silicon with one display. Other set-ups should work but have not been tried.
 
@@ -69,3 +76,8 @@ The app asks for no permissions and goes online for nothing. It sees when a key 
 
 To see what it costs, run `"build/Mac the Cat.app/Contents/MacOS/MacTheCat" --rehearse`. The cat follows a made-up mouse for 16 seconds, then
 the frame rate and processor time of each movement are printed. On an M4 Max it took 25 to 45% of one core while moving and 8 to 15% asleep.
+
+## Licence
+
+The files in this repository are under the [MIT licence](LICENSE). It does not cover the cat: the code, artwork and icon that `build.sh`
+takes from the page belong to [@bitan_builds](https://x.com/bitan_builds), and so do the parts of a built app that come from them.

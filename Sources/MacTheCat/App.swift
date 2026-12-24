@@ -7,6 +7,10 @@ import ServiceManagement
         Settings.register()
         let args = CommandLine.arguments, app = NSApplication.shared
         if let i = args.firstIndex(of: "--icon"), i + 1 < args.count { Rehearsal.icon(to: URL(fileURLWithPath: args[i + 1])); return }
+        if args.contains("--open-at-login") {
+            do { try SMAppService.mainApp.register() } catch { print("Open at Login: \(error.localizedDescription)"); exit(1) }
+            print(SMAppService.mainApp.status == .enabled ? "Open at Login is on" : "Allow Mac the Cat in System Settings > General > Login Items"); return
+        }
         app.setActivationPolicy(.accessory)
         let delegate = App(); app.delegate = delegate
         if args.contains("--rehearse") { delegate.rehearsal = Rehearsal() }
