@@ -68,4 +68,4 @@ The app asks for no permissions and goes online for nothing. It sees when a key 
 - `Pet.swift` ties these together, once per frame.
 
 To see what it costs, run `"build/Mac the Cat.app/Contents/MacOS/MacTheCat" --rehearse`. The cat follows a made-up mouse for 16 seconds, then
-the frame rate and processor time of each movement are printed. On an M4 Max it takes 25 to 40% of one core while moving and about 8% asleep.
+the frame rate and processor time of each movement are printed. On an M4 Max it took 25 to 45% of one core while moving and 8 to 15% asleep.
