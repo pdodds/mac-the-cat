@@ -47,7 +47,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let a = NSAlert(); a.messageText = "The cat has stopped"; a.informativeText = "Your normal pointer is back.\n\n\(e.localizedDescription)"
         NSApp.activate(ignoringOtherApps: true); a.runModal()
     }
-    private func refresh() { item?.button?.appearsDisabled = pet?.isRunning != true }
+    private func refresh() { item?.button?.appearsDisabled = pet?.isOn != true }
 
     /// The cat of the web page's own icon.
     private static let glyph: NSImage = {
