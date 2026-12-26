@@ -40,11 +40,12 @@ final class Pet: NSObject {
     }
 
     private var calm: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
-    private var isLocked = false
+    private var isLocked = (CGSessionCopyCurrentDictionary() as? [String: Any])?["CGSSessionScreenIsLocked"] as? Bool ?? false
 
     // ---------------------------------------------------------------- on and off
     func start() {
         guard !isRunning else { return }
+        if isLocked { paused = true; return }               // opened behind the lock screen, which needs the real pointer: begin at the unlock
         isRunning = true; failures = 0; last = 0; lastInput = CACurrentMediaTime(); lastMoved = lastInput; alpha = 1
         overlay.show(); listen(); follow(overlay.toCat(point(lastInput)))
         if script == nil { cursor.hide() }
@@ -62,6 +63,7 @@ final class Pet: NSObject {
     @objc private func locked() { isLocked = true; leave() }
     @objc private func unlocked() { isLocked = false; comeBack() }
     func forgetPause() { paused = false }
+    var isOn: Bool { isRunning || paused }
     @objc private func calmChanged() { engine.setCalm(calm) }
     @objc private func screensChanged() {
         overlay.rebuild(visible: isRunning); engine.setBounds(overlay.size); linkScreen = -1
