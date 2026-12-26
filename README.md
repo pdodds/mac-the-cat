@@ -28,7 +28,7 @@ The first build needs the internet, to fetch the page. Later builds reuse what w
 
 - **To get the page again**, delete `Resources/page` and build.
 - **If the page has changed**, the build says so and carries on with the new version. If the page no longer has the parts it needs, the build stops.
-- **If the page is gone**, build from a copy you saved: `./build.sh page.html`.
+- **If the page is gone**, build from a copy you saved: `./build.sh page.html`, with the page's `app.js` in the same folder.
 
 To keep the app, move `build/Mac the Cat.app` to Applications, open it there, and turn on Open at Login in its menu.
 From a terminal, this does the same:
